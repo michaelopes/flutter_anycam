@@ -41,6 +41,8 @@ class FakeNative {
     });
   }
 
+  int _tfJpegSeq = 0;
+
   Object? _defaults(MethodCall call) {
     switch (call.method) {
       case 'createView':
@@ -49,6 +51,13 @@ class FakeNative {
       case 'closeTfFrame':
       case 'closeTfInferenceResult':
         return true;
+      case 'registerTfFrameFromJpeg':
+        _tfJpegSeq++;
+        return <String, Object?>{
+          'id': 'jpeg-$_tfJpegSeq',
+          'width': 320,
+          'height': 240,
+        };
     }
     return null;
   }

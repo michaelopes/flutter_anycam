@@ -3,6 +3,7 @@ export './src/core/flutter_anycam_typedefs.dart';
 export './src/core/flutter_anycam_stream_listener.dart';
 export './src/core/flutter_anycam_widget.dart';
 export './src/core/flutter_anycam_frame.dart';
+export './src/core/flutter_anycam_frame_injector.dart';
 export './src/core/flutter_anycam_size.dart';
 export './src/core/flutter_anycam_crop.dart';
 export './src/core/flutter_anycam_texts.dart';
@@ -36,8 +37,10 @@ export 'src/webrtc/flutter_anycam_webrtc_ice_server.dart';
 export 'src/webrtc/flutter_anycam_webrtc_camera_feed.dart';
 export 'src/webrtc/flutter_anycam_webrtc_i420_image.dart';
 
-import 'src/core/flutter_anycam_camera_selector.dart';
+import 'dart:typed_data';
 
+import 'src/core/flutter_anycam_camera_selector.dart';
+import 'src/core/flutter_anycam_frame_injector.dart';
 import 'src/core/flutter_anycam_image_conversor.dart';
 import 'src/channel/flutter_anycam_platform_interface.dart';
 
@@ -45,6 +48,23 @@ class FlutterAnycam {
   static final frameConversor = FlutterAnycamFrameConversor();
   static Future<List<FlutterAnycamCameraSelector>> availableCameras() {
     return FlutterAnycamPlatform.instance.availableCameras();
+  }
+
+  /// Injects a fake frame as if the native camera produced it.
+  ///
+  /// See [FlutterAnycamFrameInjector.injectFrame].
+  static Future<bool> injectFrame({
+    required int viewId,
+    Uint8List? jpegBytes,
+    Map<String, Object?>? frameMap,
+    String method = 'onVideoFrameReceived',
+  }) {
+    return FlutterAnycamFrameInjector.injectFrame(
+      viewId: viewId,
+      jpegBytes: jpegBytes,
+      frameMap: frameMap,
+      method: method,
+    );
   }
 
   static Future<void> enableFlash() async {
