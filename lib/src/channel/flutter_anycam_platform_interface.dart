@@ -82,6 +82,16 @@ abstract class FlutterAnycamPlatform extends PlatformInterface {
     throw UnimplementedError('setFlash() has not been implemented.');
   }
 
+  /// Resumes widget/TF frame delivery on every camera. Preview and WebRTC stay unaffected.
+  Future<void> startImageAnalysis() {
+    throw UnimplementedError('startImageAnalysis() has not been implemented.');
+  }
+
+  /// Pauses widget/TF frame delivery on every camera. Preview and WebRTC keep running.
+  Future<void> stopImageAnalysis() {
+    throw UnimplementedError('stopImageAnalysis() has not been implemented.');
+  }
+
   Future<bool> requestPermission() {
     throw UnimplementedError('requestPermission() has not been implemented.');
   }

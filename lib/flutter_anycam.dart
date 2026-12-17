@@ -75,6 +75,20 @@ class FlutterAnycam {
     FlutterAnycamPlatform.instance.setFlash(false);
   }
 
+  /// Resumes widget/TF frame delivery on every open camera.
+  ///
+  /// Preview and WebRTC/raw feeds stay running either way.
+  static Future<void> startImageAnalysis() {
+    return FlutterAnycamPlatform.instance.startImageAnalysis();
+  }
+
+  /// Pauses widget/TF frame delivery on every open camera.
+  ///
+  /// Preview and WebRTC/raw feeds stay running.
+  static Future<void> stopImageAnalysis() {
+    return FlutterAnycamPlatform.instance.stopImageAnalysis();
+  }
+
   static Future<void> setZoom({
     required FlutterAnycamCameraSelector camera,
     double zoom = 1.0,

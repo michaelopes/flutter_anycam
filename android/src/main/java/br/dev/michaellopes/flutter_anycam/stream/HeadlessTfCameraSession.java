@@ -17,6 +17,7 @@ import br.dev.michaellopes.flutter_anycam.tensorflow.TfFrameHandler;
 import br.dev.michaellopes.flutter_anycam.utils.CameraRotationUtil;
 import br.dev.michaellopes.flutter_anycam.utils.FrameDeliveryGate;
 import br.dev.michaellopes.flutter_anycam.utils.FrameRateLimiterUtil;
+import br.dev.michaellopes.flutter_anycam.utils.ImageAnalysisController;
 import br.dev.michaellopes.flutter_anycam.utils.NativeUtil;
 
 /**
@@ -111,7 +112,8 @@ public class HeadlessTfCameraSession {
 
     /** Camera2 capture thread; {@code image} is closed when this returns. */
     private void processFrame(Image image) {
-        if (disposed || converting.get() || !delivery.isIdle()) return;
+        if (disposed || !ImageAnalysisController.isRunning()) return;
+        if (converting.get() || !delivery.isIdle()) return;
         if (!limiter.shouldProcessFrame()) return;
         if (!converting.compareAndSet(false, true)) return;
 

@@ -84,6 +84,12 @@ public class FlutterAnycamPlugin: NSObject, FlutterPlugin {
             let data = call.arguments as? [String: Any?]
             AVCaptureUtil.shared.setFlash((data?["value"] as? Bool) ?? false)
             result(true)
+        case "startImageAnalysis":
+            ImageAnalysisController.start()
+            result(true)
+        case "stopImageAnalysis":
+            ImageAnalysisController.stop()
+            result(true)
         case "setZoom":
             let data = call.arguments as? [String: Any?]
             if let cameraId = data?["cameraId"] as? String,

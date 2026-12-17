@@ -118,6 +118,48 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets(
+        'two previews of the same camera get different view ids and disposing one keeps the other',
+        (tester) async {
+      const first = ValueKey('first');
+      const second = ValueKey('second');
+      Widget preview(Key key) => SizedBox(
+            key: key,
+            width: 180,
+            height: 180,
+            child: FlutterAnycamWidget(camera: cameraA),
+          );
+      Widget row({required bool keepFirst}) => MaterialApp(
+            home: Row(
+              children: [
+                if (keepFirst) preview(first),
+                preview(second),
+              ],
+            ),
+          );
+
+      await tester.pumpWidget(row(keepFirst: true));
+      await tester.pump();
+
+      final ids = native
+          .callsOf('createView')
+          .map((c) => (c.arguments as Map)['viewId'])
+          .toList();
+      expect(ids, hasLength(2));
+      expect(ids[0], isNot(ids[1]));
+
+      await tester.pumpWidget(row(keepFirst: false));
+      await tester.pump();
+
+      final disposed = native
+          .callsOf('disposeView')
+          .map((c) => (c.arguments as Map)['viewId'])
+          .toList();
+      expect(disposed, [ids[0]]);
+      expect(disposed, isNot(contains(ids[1])));
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('dispose releases the native view and the event listener',
         (tester) async {
       await tester.pumpWidget(host(camera()));

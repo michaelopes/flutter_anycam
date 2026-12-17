@@ -1,5 +1,7 @@
 package br.dev.michaellopes.flutter_anycam.tensorflow;
 
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
 import android.content.res.AssetFileDescriptor;
 import android.content.res.AssetManager;
 
@@ -48,6 +50,13 @@ public class TfModelHandler {
 
     private static final String TAG = "TfModelHandler";
     private static final int MAX_QUEUED_INFERENCES = 10;
+
+    /** Release APKs are not debuggable; keep TFLite_PERF out of logcat there. */
+    private static boolean isDebuggable() {
+        Context ctx = ContextUtil.get();
+        return ctx != null
+                && (ctx.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+    }
 
     private TfModelHandler() {
     }
@@ -363,7 +372,9 @@ public class TfModelHandler {
             }
 
             queueItem.trySuccess(response);
-            Log.d("TFLite_PERF", "inference=" + (System.currentTimeMillis() - start) + "ms | queue=" + queue.size());
+            if (isDebuggable()) {
+                Log.d("TFLite_PERF", "inference=" + (System.currentTimeMillis() - start) + "ms | queue=" + queue.size());
+            }
         } finally {
             // Results hold their own pins; the creator's ownership ends here.
             if (targetFrame != null) {

@@ -32,6 +32,7 @@ import br.dev.michaellopes.flutter_anycam.utils.CameraPermissionsUtil;
 import br.dev.michaellopes.flutter_anycam.utils.CameraUtil;
 import br.dev.michaellopes.flutter_anycam.utils.ContextUtil;
 import br.dev.michaellopes.flutter_anycam.utils.DeviceCameraUtils;
+import br.dev.michaellopes.flutter_anycam.utils.ImageAnalysisController;
 import br.dev.michaellopes.flutter_anycam.utils.ImageConverterUtil;
 import br.dev.michaellopes.flutter_anycam.utils.LivecycleUtil;
 import br.dev.michaellopes.flutter_anycam.utils.NativeUtil;
@@ -468,6 +469,16 @@ public class FlutterAnycamPlugin implements FlutterPlugin, MethodCallHandler, Ac
             }
             case "setFlash": {
                 DeviceCameraUtils.getInstance().setFlash(bool(args, "value"));
+                result.success(true);
+                break;
+            }
+            case "startImageAnalysis": {
+                ImageAnalysisController.start();
+                result.success(true);
+                break;
+            }
+            case "stopImageAnalysis": {
+                ImageAnalysisController.stop();
                 result.success(true);
                 break;
             }

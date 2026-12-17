@@ -148,6 +148,16 @@ class MethodChannelFlutterAnycam extends FlutterAnycamPlatform {
   }
 
   @override
+  Future<void> startImageAnalysis() async {
+    await methodChannel.invokeMethod('startImageAnalysis');
+  }
+
+  @override
+  Future<void> stopImageAnalysis() async {
+    await methodChannel.invokeMethod('stopImageAnalysis');
+  }
+
+  @override
   Future<int?> createView(Map<String, dynamic> args) async {
     final result = await methodChannel.invokeMethod('createView', args);
     return result;

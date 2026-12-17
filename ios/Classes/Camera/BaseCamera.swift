@@ -180,6 +180,7 @@ class BaseCamera: NSObject, FlutterTexture {
 
     /// True when a new frame may be produced: nothing is still waiting for the main thread.
     func canDeliverFrame() -> Bool {
+        guard ImageAnalysisController.isRunning else { return false }
         stateLock.lock()
         defer { stateLock.unlock() }
         return framesInFlight == 0 && !_isDisposed

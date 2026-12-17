@@ -15,6 +15,7 @@ import br.dev.michaellopes.flutter_anycam.model.ViewCameraSelector;
 import br.dev.michaellopes.flutter_anycam.tensorflow.TfFrameHandler;
 import br.dev.michaellopes.flutter_anycam.utils.CameraPermissionsUtil;
 import br.dev.michaellopes.flutter_anycam.utils.FrameDeliveryGate;
+import br.dev.michaellopes.flutter_anycam.utils.ImageAnalysisController;
 import br.dev.michaellopes.flutter_anycam.utils.ImageMapperUtil;
 import io.flutter.view.TextureRegistry;
 
@@ -147,7 +148,10 @@ public abstract class BaseCamera {
      * frame still references reusable NV21 buffers (or a TF frame) until Flutter encodes it.
      */
     protected boolean canDeliverFrame() {
-        return frameDeliveryEnabled && frameDelivery.isIdle() && !bridges.isEmpty();
+        return ImageAnalysisController.isRunning()
+                && frameDeliveryEnabled
+                && frameDelivery.isIdle()
+                && !bridges.isEmpty();
     }
 
     /**
